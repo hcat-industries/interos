@@ -1,0 +1,17 @@
+#!/bin/bash
+# Replace the Debian distro logo in the AppStream/Software icon cache.
+# Runs late (after the apt cache hooks) because the cache refresh puts the
+# Debian logo back.
+set -e
+
+LOGO=/usr/share/icons/hicolor/256x256/apps/interos-logo.png
+if [ -f "$LOGO" ]; then
+    for f in /var/lib/swcatalog/icons/debian-trixie-main/*/debian-logo.png \
+             /var/lib/swcatalog/icons/debian-trixie-main/*/reportbug-gtk_debian-swirl.png; do
+        if [ -f "$f" ]; then
+            cp -f "$LOGO" "$f"
+        fi
+    done
+fi
+
+echo "InterOS logo hook done."
