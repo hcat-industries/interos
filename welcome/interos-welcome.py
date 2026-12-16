@@ -151,6 +151,7 @@ class WelcomeWindow(Adw.ApplicationWindow):
         website = Gtk.LinkButton(uri=WEBSITE, label='inter.hatcat.me')
         website.set_halign(Gtk.Align.CENTER)
         box.append(website)
+        box.append(start)
 
         page = make_status_page(
             'Welcome to InterOS',
