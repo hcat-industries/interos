@@ -1,0 +1,14 @@
+#!/bin/bash
+# Install the InterOS GRUB theme into the chroot and point GRUB at it.
+set -e
+
+THEME=/usr/share/grub/themes/interos/theme.txt
+if [ -f "$THEME" ]; then
+  if grep -q '^GRUB_THEME=' /etc/default/grub; then
+    sed -i 's|^GRUB_THEME=.*|GRUB_THEME="/usr/share/grub/themes/interos/theme.txt"|' /etc/default/grub
+  else
+    echo 'GRUB_THEME="/usr/share/grub/themes/interos/theme.txt"' >> /etc/default/grub
+  fi
+fi
+
+echo "InterOS GRUB theme ready."

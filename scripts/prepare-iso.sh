@@ -64,6 +64,15 @@ cp installer/interos-install.desktop \
 cp installer/interos-install-cleanup \
    "$DEST/usr/libexec/interos/install-cleanup"
 
+echo "== GRUB theme (inter-grub)"
+mkdir -p "$DEST/usr/share/grub/themes/interos"
+cp inter-grub/theme.txt \
+   inter-grub/background.jpg \
+   "$DEST/usr/share/grub/themes/interos/" 2>/dev/null || \
+  { mkdir -p "$DEST/usr/share/grub/themes/interos"; \
+    cp branding/wallpapers/interos-red.jpg \
+       "$DEST/usr/share/grub/themes/interos/background.jpg"; }
+
 # Branding: icons and wallpapers
 mkdir -p "$DEST/usr/share/icons" "$DEST/usr/share/pixmaps" \
          "$DEST/usr/share/backgrounds/interos"

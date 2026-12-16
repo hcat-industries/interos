@@ -1,7 +1,8 @@
 # Generated live-build tree (run scripts/prepare-iso.sh to recreate)
 /iso/config/includes.chroot/
-# Separate repository
+# Separate repositories
 /inter-dock/
+/inter-grub/
 # Build output and caches
 /dist/
 *.iso
