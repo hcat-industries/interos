@@ -40,7 +40,31 @@ cp welcome/interos-welcome-autostart "$DEST/usr/bin/interos-welcome-autostart"
 cp welcome/create-user "$DEST/usr/libexec/interos-welcome/create-user"
 cp welcome/interos-welcome.desktop "$DEST/etc/xdg/autostart/interos-welcome.desktop"
 
-echo "== Branding: icons and wallpapers"
+echo "== Installer (Calamares with InterOS branding)"
+rm -rf "$DEST/etc/calamares"
+mkdir -p "$DEST/etc/calamares/branding/interos" \
+         "$DEST/usr/share/applications" \
+         "$DEST/usr/libexec/interos"
+cp -r installer/calamares/modules "$DEST/etc/calamares/"
+cp installer/calamares/settings.conf "$DEST/etc/calamares/"
+cp installer/calamares/branding/interos/branding.desc \
+   installer/calamares/branding/interos/show.qml \
+   "$DEST/etc/calamares/branding/interos/"
+cp branding/calamares/logo.png \
+   "$DEST/etc/calamares/branding/interos/logo.png"
+cp branding/calamares/logo-white.png \
+   "$DEST/etc/calamares/branding/interos/logo-white.png"
+cp branding/calamares/slide-1.jpg \
+   branding/calamares/slide-2.jpg \
+   branding/calamares/slide-3.jpg \
+   "$DEST/etc/calamares/branding/interos/"
+cp installer/interos-install "$DEST/usr/bin/interos-install"
+cp installer/interos-install.desktop \
+   "$DEST/usr/share/applications/interos-install.desktop"
+cp installer/interos-install-cleanup \
+   "$DEST/usr/libexec/interos/install-cleanup"
+
+# Branding: icons and wallpapers
 mkdir -p "$DEST/usr/share/icons" "$DEST/usr/share/pixmaps" \
          "$DEST/usr/share/backgrounds/interos"
 cp -r branding/icons/hicolor "$DEST/usr/share/icons/"

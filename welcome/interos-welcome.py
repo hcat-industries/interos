@@ -191,16 +191,18 @@ class WelcomeWindow(Adw.ApplicationWindow):
              'Show Apps to see all apps, and right-click an app to pin it. '
              'You can also pin a file to the dock: it opens with one click.'),
             ('Inter Identity Bar',
-             'The top bar shows the InterOS menu on the left, the name of '
+             'The top bar shows the Inter X icon on the left, the name of '
              'the open app, the clock and the system status. Click the '
-             'InterOS mark to open Files, Settings or to power off.'),
+             'Inter X icon to open Activities. Right-click it for the menu: '
+             'About InterOS, Files, Settings or Power Off.'),
             ('InterMarket',
              'InterMarket is the InterOS app store. It connects to Flathub '
              'so you can find, install and update apps.'),
             ('Install InterOS',
              'You can try InterOS from the live session, or open Install '
-             'InterOS to put it on your disk. The installer asks for your '
-             'account and sets up the system.'),
+             'InterOS from the dock to put it on your PC. The installer asks '
+             'for your language, keyboard, disk and account, then installs '
+             'InterOS for you.'),
         ]
 
         listbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
@@ -371,8 +373,8 @@ class WelcomeWindow(Adw.ApplicationWindow):
         self._done_summary.set_label(
             f'{PRODUCT}\n\nWallpaper: {wallpaper}\n'
             f'Dock: {self._dock_position.lower()}\n\n'
-            'Create your account and install InterOS later with the '
-            'Install InterOS app.')
+            'You can change both later in Settings. Open Install InterOS '
+            'from the dock to put InterOS on your PC.')
 
     def _on_finish(self, *_args):
         try:

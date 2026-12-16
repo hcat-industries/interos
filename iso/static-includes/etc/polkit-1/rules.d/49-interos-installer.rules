@@ -1,0 +1,9 @@
+// Allow the InterOS live user to start the installer (Install InterOS)
+// as root without a password.
+polkit.addRule(function (action, subject) {
+    if (action.id === "org.freedesktop.policykit.exec" &&
+        subject.user === "user" &&
+        action.lookup("program") === "/usr/bin/interos-install") {
+        return polkit.Result.YES;
+    }
+});

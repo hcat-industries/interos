@@ -15,6 +15,9 @@ InterOS is a Debian-based operating system with the GNOME 48 desktop.
     *Open*, *Show in Files* and *Unpin from Dock*.
 - **Inter Identity Bar**: white Inter logo and menu button in the top bar,
   red menu header with About InterOS, Files, Settings and Power Off.
+- **Install InterOS**: Calamares-based installer available from the dock;
+  flow: Welcome → Location (language) → Keyboard → Partitions → Users
+  (account) → Summary → Install → Finish.
 - **InterOS Welcome**: Welcome → How it works → Customize the OS → Done.
   No GitHub step and no account creation in the live session.
 - **Inter look**: Inter font, red accent, light theme, window controls on the
@@ -28,14 +31,13 @@ InterOS is a Debian-based operating system with the GNOME 48 desktop.
 
 ## Current limits
 
-- Live system only: this ISO does not include a disk installer yet.
 - Based on Debian 13 with GNOME 48. Some Debian packages may still show
   Debian branding outside the InterOS code.
 
 ## ISO
 
-- File: `interos-dolomite-1.0.0-beta1-amd64.iso` (about 1.8 GB)
-- SHA-256: `7ecc4fd5788feeec9506781789030a8012ac6e145cd79737cce6b5002a9c1a4a`
+- File: `interos-dolomite-1.0.0-beta1-amd64.iso` (about 1.7 GB)
+- SHA-256: `a20c825cb56506da26142b96dcfd0ee3855a5143ee905295c44b31b2d9159b5d`
 - Checksum file in the repository: `dist/SHA256SUMS`
 
 Boot it in a VM (4 GB RAM or more, UEFI or BIOS) or write it to a USB drive.

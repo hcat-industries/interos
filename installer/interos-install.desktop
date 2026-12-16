@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Install InterOS
+GenericName=InterOS Installer
+Comment=Install InterOS 1.0.0 Dolomite Developer Preview on this PC
+Exec=/usr/bin/interos-install
+Icon=interos-install
+Terminal=false
+Categories=System;
+Keywords=install;interos;calamares;setup;
+StartupNotify=true
+StartupWMClass=calamares

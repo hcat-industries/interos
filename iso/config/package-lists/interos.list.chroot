@@ -28,3 +28,15 @@ dconf-cli
 plymouth
 plymouth-themes
 squashfs-tools
+calamares
+grub-common
+grub2-common
+grub-pc-bin
+grub-efi-amd64-bin
+grub-efi-amd64
+shim-signed
+efibootmgr
+os-prober
+dosfstools
+e2fsprogs
+libxcb-cursor0

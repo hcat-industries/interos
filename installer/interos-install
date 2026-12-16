@@ -1,0 +1,55 @@
+#!/bin/sh
+# Install InterOS - starts the InterOS installer (Calamares).
+# Part of InterOS, made by Inter Computing (https://inter.hatcat.me).
+set -e
+
+if [ "$(id -u)" -ne 0 ]; then
+    # Remember the desktop session variables: pkexec clears the environment.
+    STATE=$(mktemp /tmp/interos-install-env.XXXXXX)
+    {
+        printf 'DISPLAY=%s\n' "${DISPLAY:-}"
+        printf 'XAUTHORITY=%s\n' "${XAUTHORITY:-}"
+        printf 'XDG_RUNTIME_DIR=%s\n' "${XDG_RUNTIME_DIR:-}"
+    } > "$STATE"
+    chmod 644 "$STATE"
+    exec pkexec /usr/bin/interos-install --state "$STATE" "$@"
+fi
+
+STATE=""
+if [ "$1" = "--state" ]; then
+    STATE="$2"
+    shift 2
+fi
+if [ -n "$STATE" ] && [ -r "$STATE" ]; then
+    while IFS='=' read -r key value; do
+        case "$key" in
+            DISPLAY|XAUTHORITY|XDG_RUNTIME_DIR)
+                if [ -n "$value" ]; then
+                    export "$key=$value"
+                fi
+                ;;
+        esac
+    done < "$STATE"
+    rm -f "$STATE"
+fi
+
+# The live-build /etc/fstab confuses the partitioner. Hide it while we run.
+FSTAB_MOVED=0
+if [ -f /etc/fstab ]; then
+    mv /etc/fstab /etc/fstab.orig.calamares
+    FSTAB_MOVED=1
+fi
+
+# Calamares runs as root on XWayland, so allow root on the display.
+export QT_QPA_PLATFORM=xcb
+xhost +si:localuser:root >/dev/null 2>&1 || true
+
+set +e
+/usr/bin/calamares "$@"
+rc=$?
+xhost -si:localuser:root >/dev/null 2>&1 || true
+
+if [ "$FSTAB_MOVED" = 1 ]; then
+    mv /etc/fstab.orig.calamares /etc/fstab
+fi
+exit "$rc"

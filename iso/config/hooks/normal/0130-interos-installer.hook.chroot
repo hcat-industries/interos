@@ -1,0 +1,14 @@
+#!/bin/bash
+# Permissions of the InterOS installer helpers; hide the Calamares entry so
+# only "Install InterOS" appears in the app grid.
+set -e
+
+chmod 755 /usr/bin/interos-install /usr/libexec/interos/install-cleanup
+chmod 644 /etc/polkit-1/rules.d/49-interos-installer.rules
+chmod 644 /usr/share/applications/interos-install.desktop
+
+rm -f /usr/share/applications/calamares.desktop \
+      /usr/share/applications/calamares-install-debian.desktop
+update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
+
+echo "InterOS installer ready."

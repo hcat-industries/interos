@@ -1,0 +1,38 @@
+---
+componentName:   interos
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 980px,660px
+windowPlacement: center
+
+strings:
+    productName:         InterOS 1.0.0 Dolomite
+    shortProductName:    InterOS
+    version:             1.0.0
+    shortVersion:        "1.0"
+    versionedName:       InterOS 1.0.0 Dolomite Developer Preview
+    shortVersionedName:  InterOS 1.0 Dolomite
+    bootloaderEntryName: InterOS
+    productUrl:          https://inter.hatcat.me
+    supportUrl:          https://inter.hatcat.me
+    knownIssuesUrl:      https://inter.hatcat.me
+    releaseNotesUrl:     https://inter.hatcat.me
+    donateUrl:           https://inter.hatcat.me
+
+sidebar: widget
+navigation: widget
+
+images:
+    productLogo:         "logo-white.png"
+    productIcon:         "logo.png"
+    productWelcome:      "logo.png"
+
+slideshow:               "show.qml"
+slideshowAPI:            2
+
+style:
+   SidebarBackground:    "#b81f28"
+   SidebarText:          "#ffffff"
+   SidebarTextCurrent:   "#ffffff"
+   SidebarBackgroundCurrent: "#8f1820"

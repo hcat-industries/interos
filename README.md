@@ -34,6 +34,9 @@ The dock is in its own repository: [inter-dock](https://github.com/hcat-industri
   (About, Files, Settings, website, power off) and the active app name.
 - **InterOS Welcome**: first-run flow: Welcome → How it works → Customize
   the OS → Done. No GitHub step and no account creation in the live session.
+- **Install InterOS**: Calamares-based installer launched from the dock;
+  Welcome → Location (language) → Keyboard → Partitions → Users (account)
+  → Summary → Install → Finish.
 - Inter look: Inter font, red accent colour, light clean theme, rounded
   windows controls on the left, Dolomite wallpapers, Inter logo in GDM,
   About and icons.
