@@ -10,6 +10,16 @@ rm -f /etc/sudoers.d/interos-welcome
 # No autologin on the installed system: show the login screen instead.
 rm -f /etc/gdm3/daemon.conf
 
+# Remove per-user state carried over from the live session so the new user
+# starts fresh and the system dconf defaults (bottom dock, suppressed
+# welcome dialog) apply on first login.
+for home in /etc/skel /home/*; do
+    [ -d "$home" ] || continue
+    rm -f "$home/.config/interos-welcome-done"
+    rm -f "$home/.config/dconf/user"
+    rm -rf "$home/.local/state" "$home/.cache"
+done
+
 # The installer is not part of the installed system.
 rm -f /usr/share/applications/interos-install.desktop
 rm -f /usr/bin/interos-install

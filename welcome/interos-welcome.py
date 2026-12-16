@@ -417,6 +417,8 @@ class WelcomeApp(Adw.Application):
 
 
 def main():
+    if os.path.isfile(DONE_MARKER):
+        return 0
     app = WelcomeApp()
     return app.run(sys.argv)
 
