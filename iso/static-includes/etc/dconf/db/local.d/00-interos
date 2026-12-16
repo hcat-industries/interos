@@ -20,7 +20,7 @@ show-favorites=true
 show-running=true
 show-trash=false
 show-mounts=false
-show-workspace-icon=true
+show-workspace-icon=false
 disable-overview-on-startup=true
 
 [org/gnome/desktop/interface]
@@ -30,15 +30,15 @@ font-name='Inter 11'
 document-font-name='Inter 11'
 
 [org/gnome/desktop/background]
-picture-uri='file:///usr/share/backgrounds/interos/interos-dolomite.jpg'
-picture-uri-dark='file:///usr/share/backgrounds/interos/interos-dolomite.jpg'
+picture-uri='file:///usr/share/backgrounds/interos/interos-red.jpg'
+picture-uri-dark='file:///usr/share/backgrounds/interos/interos-red.jpg'
 picture-options='zoom'
 primary-color='#1c1416'
 secondary-color='#c8242e'
 
 [org/gnome/desktop/screensaver]
-picture-uri='file:///usr/share/backgrounds/interos/interos-dolomite.jpg'
-picture-uri-dark='file:///usr/share/backgrounds/interos/interos-dolomite.jpg'
+picture-uri='file:///usr/share/backgrounds/interos/interos-red.jpg'
+picture-uri-dark='file:///usr/share/backgrounds/interos/interos-red.jpg'
 primary-color='#000000'
 
 [org/gnome/desktop/wm/preferences]

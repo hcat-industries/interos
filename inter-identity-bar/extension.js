@@ -13,7 +13,6 @@ import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 const PRODUCT_NAME = 'InterOS Development Beta 1.0.0 Dolomite';
-const WEBSITE = 'https://inter.hatcat.me';
 const MAX_APP_NAME_LENGTH = 24;
 
 function spawn(argv) {
@@ -53,7 +52,7 @@ export default class InterIdentityBarExtension extends Extension {
         });
 
         const logoPath = GLib.build_filenamev([
-            this.dir.get_path(), 'icons', 'inter-mark.png',
+            this.dir.get_path(), 'icons', 'inter-mark-white.png',
         ]);
         const logo = new St.Icon({
             gicon: new Gio.FileIcon({file: Gio.File.new_for_path(logoPath)}),
@@ -160,13 +159,6 @@ export default class InterIdentityBarExtension extends Extension {
 
         menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
-        this._addItem('Inter.hatcat.me', () => {
-            try {
-                Gio.AppInfo.launch_default_for_uri(WEBSITE, null);
-            } catch (e) {
-                logError(e, 'Inter Identity Bar: cannot open website');
-            }
-        });
         this._addItem('Power Off…', () => spawn(['gnome-session-quit', '--power-off']));
     }
 

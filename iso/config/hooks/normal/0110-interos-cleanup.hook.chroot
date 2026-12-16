@@ -1,0 +1,28 @@
+#!/bin/bash
+# Remove non-InterOS wallpapers and Debian branding leftovers from the image.
+set -e
+
+# Keep only the InterOS wallpapers (Red, Dolomite, Light).
+rm -rf /usr/share/backgrounds/gnome \
+       /usr/share/backgrounds/debian \
+       /usr/share/backgrounds/debian-* \
+       /usr/share/gnome-background-properties/debian*.xml \
+       /usr/share/gnome-background-properties/gnome*.xml
+
+# Debian logos in Settings / About panels.
+rm -f /usr/share/icons/hicolor/*/apps/debian-logo.png \
+      /usr/share/icons/hicolor/*/apps/distributor-logo-debian.png \
+      /usr/share/icons/hicolor/scalable/apps/debian-logo.svg \
+      /usr/share/pixmaps/debian-logo.png \
+      /usr/share/pixmaps/debian-installer.png
+if [ -f /usr/share/pixmaps/interos-logo.png ]; then
+    for s in 16 24 32 48 64 128 256 512; do
+        d="/usr/share/icons/hicolor/${s}x${s}/apps"
+        [ -d "$d" ] && cp -f "/usr/share/icons/hicolor/${s}x${s}/apps/interos-logo.png" \
+            "$d/distributor-logo.png" 2>/dev/null || true
+    done
+fi
+
+gtk-update-icon-cache -f -t /usr/share/icons/hicolor >/dev/null 2>&1 || true
+
+echo "InterOS cleanup done."
