@@ -1,6 +1,6 @@
 # InterOS
 
-**InterOS Development Beta 1.0.0 "Dolomite"** — a calm, open operating system
+**InterOS 1.0.0 Dolomite Developer Preview** — a calm, open operating system
 based on Debian 13 with the GNOME 48 desktop.
 
 Made by **Inter Computing** — <https://inter.hatcat.me>
@@ -13,7 +13,7 @@ Made by **Inter Computing** — <https://inter.hatcat.me>
 | --- | --- |
 | `branding/` | Logos, wallpapers, icons and GDM artwork made from the InterOS artwork. |
 | `inter-identity-bar/` | **Inter Identity Bar**, a GNOME Shell 48 extension: the InterOS top bar with the Inter menu, the active app name, the clock and the system status. |
-| `welcome/` | **InterOS Welcome**, a GTK4 / libadwaita first-run app: welcome screen, account creation and GitHub connection with `gh`. |
+| `welcome/` | **InterOS Welcome**, a GTK4 / libadwaita first-run app: Welcome → How it works → Customize the OS → Done. |
 | `iso/` | live-build configuration for the Debian 13 + GNOME 48 live ISO. |
 | `scripts/` | Helper scripts to rebuild the branding and the ISO. |
 
@@ -32,8 +32,8 @@ The dock is in its own repository: [inter-dock](https://github.com/hcat-industri
     workspace list.
 - **Inter Identity Bar**: translucent top bar with the Inter logo and menu
   (About, Files, Settings, website, power off) and the active app name.
-- **InterOS Welcome**: first-run setup that creates a local account and
-  connects your GitHub account.
+- **InterOS Welcome**: first-run flow: Welcome → How it works → Customize
+  the OS → Done. No GitHub step and no account creation in the live session.
 - Inter look: Inter font, red accent colour, light clean theme, rounded
   windows controls on the left, Dolomite wallpapers, Inter logo in GDM,
   About and icons.
@@ -71,10 +71,10 @@ sudo cp -r inter-identity-bar/* /usr/share/gnome-shell/extensions/inter-identity
 
 ## Version
 
-- Product name: **InterOS Development Beta 1.0.0 Dolomite**
+- Product name: **InterOS 1.0.0 Dolomite Developer Preview**
 - Short version: **1.0 Dolomite**
 - Codename: `dolomite`
-- Release tag: `v1.0.0-beta1-dolomite`
+- Release tag: `v1.0.0-dp1-dolomite`
 
 ## Credits and licence
 

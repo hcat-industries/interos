@@ -4,6 +4,10 @@
 # Debian logo back.
 set -e
 
+# The appstream APT hook runs "appstreamcli refresh" on every apt update and
+# that restores the Debian logo icons during the binary stage. Disable it.
+rm -f /etc/apt/apt.conf.d/50appstream
+
 LOGO=/usr/share/icons/hicolor/256x256/apps/interos-logo.png
 if [ -f "$LOGO" ]; then
     for f in /var/lib/swcatalog/icons/debian-trixie-main/*/debian-logo.png \

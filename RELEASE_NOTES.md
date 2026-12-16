@@ -1,6 +1,6 @@
-# InterOS Development Beta 1.0.0 "Dolomite"
+# InterOS 1.0.0 Dolomite Developer Preview
 
-Release tag: `v1.0.0-beta1-dolomite`
+Release tag: `v1.0.0-dp1-dolomite`
 Date: 16 December 2026
 Made by **Inter Computing** — <https://inter.hatcat.me>
 
@@ -13,28 +13,31 @@ InterOS is a Debian-based operating system with the GNOME 48 desktop.
   - **File pinning**: click *Show Apps* → *Pin File to Dock…*, or run
     `inter-dock-pin FILE`. Left-click opens the file, right-click offers
     *Open*, *Show in Files* and *Unpin from Dock*.
-  - **Workspace icon**: opens the workspace switcher; right-click shows the
-    workspace list.
-- **Inter Identity Bar**: translucent top bar with the Inter logo and menu
-  (About InterOS, Files, Settings, Inter.hatcat.me, Power Off…), the active
-  application name, the clock and the system status.
-- **InterOS Welcome**: first-run setup with a welcome screen, local account
-  creation and a GitHub connection (browser sign-in with `gh`, skippable).
-- **Inter look**: Inter font, red accent, light theme, window controls on
-  the left, InterOS wallpapers (Dolomite, Red, Light), Inter logo in GDM,
-  About and icons.
+- **Inter Identity Bar**: white Inter logo and menu button in the top bar,
+  red menu header with About InterOS, Files, Settings and Power Off.
+- **InterOS Welcome**: Welcome → How it works → Customize the OS → Done.
+  No GitHub step and no account creation in the live session.
+- **Inter look**: Inter font, red accent, light theme, window controls on the
+  left, only InterOS wallpapers (Dolomite, InterOS Light, InterOS Red).
+- **Trimmed app list**: Firefox, Files, Software, Terminal, Text Editor,
+  Calculator, Help, Settings, plus the utilities and drivers in the
+  Utilities and System folders. LibreOffice, Image Viewer, Calendar, Clocks,
+  Weather, Maps, Contacts and other extra GNOME apps are removed.
+- Live user "InterOS Live User", device name `interos`, OS name
+  "InterOS 1.0.0 Dolomite Developer Preview".
 
-## Beta limits
+## Current limits
 
-- Live system only: this beta ISO does not include a disk installer yet.
+- Live system only: this ISO does not include a disk installer yet.
 - Based on Debian 13 with GNOME 48. Some Debian packages may still show
-  Debian branding outside the InterOS surfaces.
-- GitHub connection needs a network connection and the `gh` package (included).
+  Debian branding outside the InterOS code.
 
-## Verification
+## ISO
 
-The ISO file is `interos-dolomite-1.0.0-beta1-amd64.iso` (about 1.9 GB).
-Its SHA-256 checksum is listed in this release and in `dist/SHA256SUMS`.
+- File: `interos-dolomite-1.0.0-beta1-amd64.iso` (about 1.8 GB)
+- SHA-256: `SHA_PLACEHOLDER`
+- Checksum file in the repository: `dist/SHA256SUMS`
+
 Boot it in a VM (4 GB RAM or more, UEFI or BIOS) or write it to a USB drive.
 
 ## Credits and licence

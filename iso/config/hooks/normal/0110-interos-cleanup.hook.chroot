@@ -33,6 +33,27 @@ if [ -f "$LOGO" ]; then
             [ -f "$f" ] && cp -f "$LOGO" "$f"
         done
     fi
+    # desktop-base "vendor" emblems: the GNOME 48 About panel logo
+    # (/usr/share/icons/vendor/scalable/emblems/emblem-vendor.svg links here).
+    for s in 64 128 256; do
+        src="/usr/share/icons/hicolor/${s}x${s}/apps/interos-logo.png"
+        [ -f "$src" ] || src="$LOGO"
+        for role in "" "-white" "-symbolic"; do
+            f="/usr/share/icons/desktop-base/${s}x${s}/emblems/emblem-debian${role}.png"
+            [ -f "$f" ] && cp -f "$src" "$f"
+        done
+    done
+    if [ -f "$LOGO" ]; then
+        b64="$(base64 -w0 "$LOGO")"
+        for f in /usr/share/icons/desktop-base/scalable/emblems/emblem-debian.svg \
+                 /usr/share/icons/desktop-base/scalable/emblems/emblem-debian-white.svg \
+                 /usr/share/icons/desktop-base/scalable/emblems/emblem-debian-symbolic.svg; do
+            [ -f "$f" ] || continue
+            printf '%s\n<image width="256" height="256" xlink:href="data:image/png;base64,%s"/>\n</svg>\n' \
+                '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">' \
+                "$b64" > "$f"
+        done
+    fi
     # Plymouth Debian logos.
     for f in /usr/share/plymouth/debian-logo.png \
              /usr/share/plymouth/themes/joy/debian_logo.png \

@@ -33,11 +33,19 @@ totem
 eog
 evince
 file-roller
+loupe
 "
 
 # Purge only the packages that are installed.
 TO_PURGE=""
 for p in $REMOVE; do
+    if dpkg-query -W -f='${Status}' "$p" 2>/dev/null | grep -q "install ok installed"; then
+        TO_PURGE="$TO_PURGE $p"
+    fi
+done
+
+# LibreOffice: remove every installed package that starts with libreoffice.
+for p in $(dpkg-query -W -f='${Package}\n' 'libreoffice*' 2>/dev/null); do
     if dpkg-query -W -f='${Status}' "$p" 2>/dev/null | grep -q "install ok installed"; then
         TO_PURGE="$TO_PURGE $p"
     fi
@@ -72,7 +80,9 @@ rm -f /usr/share/applications/org.gnome.Calendar.desktop \
       /usr/share/applications/org.gnome.Totem.desktop \
       /usr/share/applications/org.gnome.eog.desktop \
       /usr/share/applications/org.gnome.Evince.desktop \
-      /usr/share/applications/org.gnome.FileRoller.desktop
+      /usr/share/applications/org.gnome.FileRoller.desktop \
+      /usr/share/applications/org.gnome.Loupe.desktop \
+      /usr/share/applications/libreoffice-*.desktop
 
 update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
 
