@@ -1,0 +1,79 @@
+#!/bin/bash
+# Trim the app list: keep drivers/utilities, Firefox, Terminal, Software,
+# Files, Calculator, Text Editor (Notepad), Settings and Help.
+set -e
+
+export DEBIAN_FRONTEND=noninteractive
+
+# Apps that InterOS does not ship.
+REMOVE="
+gnome-calendar
+gnome-clocks
+gnome-weather
+gnome-maps
+gnome-contacts
+gnome-characters
+gnome-connections
+gnome-music
+gnome-sound-recorder
+gnome-logs
+gnome-tour
+gnome-tweaks
+gnome-snapshot
+gnome-system-monitor
+gnome-font-viewer
+gnome-remote-desktop
+gnome-user-share
+gnome-sushi
+baobab
+seahorse
+shotwell
+simple-scan
+totem
+eog
+evince
+file-roller
+"
+
+# Purge only the packages that are installed.
+TO_PURGE=""
+for p in $REMOVE; do
+    if dpkg-query -W -f='${Status}' "$p" 2>/dev/null | grep -q "install ok installed"; then
+        TO_PURGE="$TO_PURGE $p"
+    fi
+done
+
+if [ -n "$TO_PURGE" ]; then
+    echo "Removing apps:$TO_PURGE"
+    # No autoremove: keep every library and GNOME base package.
+    apt-get purge -y $TO_PURGE >/dev/null || echo "warning: purge had errors"
+fi
+
+# Remove leftover launchers of removed apps.
+rm -f /usr/share/applications/org.gnome.Calendar.desktop \
+      /usr/share/applications/org.gnome.clocks.desktop \
+      /usr/share/applications/org.gnome.Weather.desktop \
+      /usr/share/applications/org.gnome.Maps.desktop \
+      /usr/share/applications/org.gnome.Contacts.desktop \
+      /usr/share/applications/org.gnome.Characters.desktop \
+      /usr/share/applications/org.gnome.Connections.desktop \
+      /usr/share/applications/org.gnome.Music.desktop \
+      /usr/share/applications/org.gnome.SoundRecorder.desktop \
+      /usr/share/applications/org.gnome.Log.desktop \
+      /usr/share/applications/org.gnome.Tour.desktop \
+      /usr/share/applications/org.gnome.tweaks.desktop \
+      /usr/share/applications/org.gnome.Snapshot.desktop \
+      /usr/share/applications/org.gnome.SystemMonitor.desktop \
+      /usr/share/applications/org.gnome.font-viewer.desktop \
+      /usr/share/applications/org.gnome.baobab.desktop \
+      /usr/share/applications/org.gnome.seahorse.desktop \
+      /usr/share/applications/org.gnome.Shotwell.desktop \
+      /usr/share/applications/org.gnome.SimpleScan.desktop \
+      /usr/share/applications/org.gnome.Totem.desktop \
+      /usr/share/applications/org.gnome.eog.desktop \
+      /usr/share/applications/org.gnome.Evince.desktop \
+      /usr/share/applications/org.gnome.FileRoller.desktop
+
+update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
+
+echo "InterOS app list trimmed."

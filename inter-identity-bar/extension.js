@@ -185,6 +185,8 @@ export default class InterIdentityBarExtension extends Extension {
         if (app && !Main.overview.visible) {
             const id = app.get_id?.() ?? '';
             text = APP_NAME_OVERRIDES[id] ?? app.get_name();
+            if (text.startsWith('me.hatcat.InterOS.Welcome'))
+                text = 'InterOS Welcome';
             if (text.length > MAX_APP_NAME_LENGTH)
                 text = `${text.slice(0, MAX_APP_NAME_LENGTH - 1)}…`;
         }
