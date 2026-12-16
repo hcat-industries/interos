@@ -1,0 +1,14 @@
+[org/gnome/desktop/background]
+picture-uri='file:///usr/share/backgrounds/interos/interos-gdm.jpg'
+picture-uri-dark='file:///usr/share/backgrounds/interos/interos-gdm.jpg'
+picture-options='zoom'
+primary-color='#0e0e12'
+
+[org/gnome/desktop/interface]
+color-scheme='prefer-dark'
+font-name='Inter 11'
+document-font-name='Inter 11'
+
+[org/gnome/login-screen]
+logo='/usr/share/pixmaps/interos-logo-white.png'
+disable-user-list=false

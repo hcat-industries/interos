@@ -1,0 +1,5 @@
+#!/bin/sh
+# Start InterOS Welcome on first login only.
+if [ ! -f "$HOME/.config/interos-welcome-done" ]; then
+    exec /usr/bin/interos-welcome
+fi

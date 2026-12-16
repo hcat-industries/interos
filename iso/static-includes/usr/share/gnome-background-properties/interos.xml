@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">
+<wallpapers>
+  <wallpaper deleted="false">
+    <name>InterOS Dolomite</name>
+    <filename>/usr/share/backgrounds/interos/interos-dolomite.jpg</filename>
+    <filename-dark>/usr/share/backgrounds/interos/interos-dolomite.jpg</filename-dark>
+    <options>zoom</options>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>InterOS Red</name>
+    <filename>/usr/share/backgrounds/interos/interos-red.jpg</filename>
+    <filename-dark>/usr/share/backgrounds/interos/interos-red.jpg</filename-dark>
+    <options>zoom</options>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>InterOS Light</name>
+    <filename>/usr/share/backgrounds/interos/interos-light.jpg</filename>
+    <filename-dark>/usr/share/backgrounds/interos/interos-light.jpg</filename-dark>
+    <options>zoom</options>
+  </wallpaper>
+</wallpapers>

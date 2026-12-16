@@ -1,0 +1,49 @@
+#!/bin/bash
+# Apply InterOS branding inside the chroot.
+set -e
+
+BRAND=/usr/share/interos/branding
+
+# Product identity files.
+cp -f "$BRAND/os-release" /etc/os-release
+cp -f "$BRAND/lsb-release" /etc/lsb-release
+cp -f "$BRAND/issue" /etc/issue
+cp -f "$BRAND/issue.net" /etc/issue.net 2>/dev/null || cp -f "$BRAND/issue" /etc/issue.net
+chmod 644 /etc/os-release /etc/lsb-release /etc/issue /etc/issue.net
+
+# Permissions of our binaries and helpers.
+chmod 755 /usr/bin/interos-welcome \
+          /usr/bin/interos-welcome-autostart \
+          /usr/bin/inter-dock-pin \
+          /usr/libexec/interos-welcome/create-user
+chmod 440 /etc/sudoers.d/interos-welcome
+chown root:root /etc/sudoers.d/interos-welcome
+
+# Compile settings schemas (includes the Inter Dock schema).
+glib-compile-schemas /usr/share/glib-2.0/schemas
+
+# Refresh caches.
+gtk-update-icon-cache -f -t /usr/share/icons/hicolor >/dev/null 2>&1 || true
+fc-cache -f >/dev/null 2>&1 || true
+
+# Compile the system dconf databases (dock + identity bar + theme defaults).
+dconf update || true
+
+# Autologin the live user in GDM.
+mkdir -p /etc/gdm3
+cat > /etc/gdm3/daemon.conf <<'EOF'
+[daemon]
+AutomaticLoginEnable=true
+AutomaticLogin=user
+EOF
+
+# Live session autologin (live-config uses this file too).
+mkdir -p /etc/gdm3
+grep -q '^AutomaticLogin=' /etc/gdm3/daemon.conf
+
+# Desktop shortcuts for the live user's home (through /etc/skel).
+mkdir -p /etc/skel/Documents /etc/skel/Pictures
+cp -f /usr/share/backgrounds/interos/interos-dolomite.jpg \
+      "/etc/skel/Pictures/InterOS Dolomite.jpg" 2>/dev/null || true
+
+echo "InterOS branding applied."

@@ -1,0 +1,27 @@
+#!/bin/bash
+# Create an InterOS user account. Run as root by the InterOS Welcome app.
+# Reads three lines from standard input: username, full name, password.
+set -euo pipefail
+
+IFS= read -r username
+IFS= read -r fullname
+IFS= read -r password
+
+if ! [[ "$username" =~ ^[a-z_][a-z0-9_-]{0,31}$ ]]; then
+    echo "Invalid username." >&2
+    exit 2
+fi
+
+if id "$username" >/dev/null 2>&1; then
+    echo "The user $username already exists." >&2
+    exit 3
+fi
+
+if [ "${#password}" -lt 6 ]; then
+    echo "The password must have at least 6 characters." >&2
+    exit 4
+fi
+
+useradd -m -s /bin/bash -c "$fullname" -G sudo "$username"
+printf '%s:%s\n' "$username" "$password" | chpasswd
+echo "Created user $username."

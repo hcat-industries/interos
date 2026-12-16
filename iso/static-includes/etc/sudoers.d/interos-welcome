@@ -1,0 +1,1 @@
+%sudo ALL=(root) NOPASSWD: /usr/libexec/interos-welcome/create-user

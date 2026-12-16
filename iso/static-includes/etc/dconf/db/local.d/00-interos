@@ -1,0 +1,46 @@
+[org/gnome/shell]
+enabled-extensions=['inter-dock@intercomputing.org', 'inter-identity-bar@intercomputing.org']
+disable-user-extensions=false
+
+[org/gnome/shell/extensions/inter-dock]
+dock-position='BOTTOM'
+dock-fixed=true
+extend-height=false
+intellihide=false
+autohide=false
+show-show-apps-button=true
+show-apps-at-top=false
+show-apps-always-in-the-edge=true
+dash-max-icon-size=48
+always-center-icons=false
+background-opacity=0.85
+transparency-mode='DEFAULT'
+show-favorites=true
+show-running=true
+show-trash=false
+show-mounts=false
+show-workspace-icon=true
+
+[org/gnome/desktop/interface]
+color-scheme='prefer-light'
+accent-color='red'
+font-name='Inter 11'
+document-font-name='Inter 11'
+
+[org/gnome/desktop/background]
+picture-uri='file:///usr/share/backgrounds/interos/interos-dolomite.jpg'
+picture-uri-dark='file:///usr/share/backgrounds/interos/interos-dolomite.jpg'
+picture-options='zoom'
+primary-color='#1c1416'
+secondary-color='#c8242e'
+
+[org/gnome/desktop/screensaver]
+picture-uri='file:///usr/share/backgrounds/interos/interos-dolomite.jpg'
+picture-uri-dark='file:///usr/share/backgrounds/interos/interos-dolomite.jpg'
+primary-color='#000000'
+
+[org/gnome/desktop/wm/preferences]
+button-layout='close,minimize,maximize:'
+
+[org/gnome/mutter]
+center-new-windows=true

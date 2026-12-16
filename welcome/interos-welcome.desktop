@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=InterOS Welcome
+Comment=Set up your InterOS account and connect GitHub
+Exec=/usr/bin/interos-welcome-autostart
+Icon=interos-logo
+Terminal=false
+NoDisplay=false
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=3

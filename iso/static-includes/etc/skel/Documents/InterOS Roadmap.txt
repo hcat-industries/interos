@@ -1,0 +1,23 @@
+InterOS Roadmap
+===============
+
+InterOS Development Beta 1.0.0 "Dolomite"
+Made by Inter Computing - https://inter.hatcat.me
+
+Pin a file to the Inter Dock:
+  1. Click the "Show Apps" button at the right end of the dock.
+  2. Choose "Pin File to Dock...".
+  3. Select a file. The file appears on the dock next to the workspace icon.
+  4. Click the file icon to open it. Right-click it to open "Show in Files"
+     or "Unpin from Dock".
+
+You can also use the terminal:
+
+  inter-dock-pin ~/Documents/InterOS-Roadmap.txt
+  inter-dock-pin --list
+  inter-dock-pin --remove ~/Documents/InterOS-Roadmap.txt
+
+Next steps:
+  - Install InterOS to a disk (Calamares installer in a later beta).
+  - Connect GitHub in the InterOS Welcome app.
+  - Visit https://inter.hatcat.me

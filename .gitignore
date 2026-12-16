@@ -1,0 +1,14 @@
+# Generated live-build tree (run scripts/prepare-iso.sh to recreate)
+/iso/config/includes.chroot/
+# Separate repository
+/inter-dock/
+# Build output and caches
+/dist/
+*.iso
+*.log
+__pycache__/
+*.pyc
+
+# Chat attachments and local tool folder
+/.cloud-attachments/
+/.freebuff/

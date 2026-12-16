@@ -1,0 +1,12 @@
+PRETTY_NAME="InterOS Development Beta 1.0.0 Dolomite"
+NAME="InterOS"
+VERSION_ID="1.0.0"
+VERSION="1.0.0 (Dolomite)"
+VERSION_CODENAME=dolomite
+ID=interos
+ID_LIKE=debian
+HOME_URL="https://inter.hatcat.me"
+SUPPORT_URL="https://inter.hatcat.me"
+BUG_REPORT_URL="https://inter.hatcat.me"
+PRIVACY_POLICY_URL="https://inter.hatcat.me"
+LOGO=interos-logo

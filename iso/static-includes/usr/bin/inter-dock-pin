@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""inter-dock-pin - pin files to the Inter Dock.
+
+Usage:
+  inter-dock-pin --choose          Open a file chooser and pin the file
+  inter-dock-pin FILE...           Pin one or more files
+  inter-dock-pin --remove FILE...  Unpin one or more files
+  inter-dock-pin --list            List pinned files
+"""
+
+import os
+import sys
+
+SCHEMA_ID = 'org.gnome.shell.extensions.inter-dock'
+EXTENSION_UUID = 'inter-dock@intercomputing.org'
+SCHEMA_DIRS = [
+    '/usr/share/glib-2.0/schemas',
+    '/usr/local/share/glib-2.0/schemas',
+    os.path.expanduser(
+        f'~/.local/share/gnome-shell/extensions/{EXTENSION_UUID}/schemas'),
+]
+
+
+def _load_gi():
+    import gi
+    gi.require_version('Gio', '2.0')
+    gi.require_version('GLib', '2.0')
+    from gi.repository import Gio, GLib  # noqa: F401
+    return Gio, GLib
+
+
+def get_settings():
+    Gio, GLib = _load_gi()
+    default_source = Gio.SettingsSchemaSource.get_default()
+
+    for directory in SCHEMA_DIRS:
+        if not os.path.isfile(os.path.join(directory, 'gschemas.compiled')):
+            continue
+        source = Gio.SettingsSchemaSource.new_from_directory(
+            directory, default_source, False)
+        schema = source.lookup(SCHEMA_ID, True)
+        if schema:
+            return Gio.Settings.new_full(schema, None, None)
+
+    schema = default_source.lookup(SCHEMA_ID, True) if default_source else None
+    if schema:
+        return Gio.Settings.new_full(schema, None, None)
+
+    raise SystemExit(
+        f'error: settings schema {SCHEMA_ID} not found.\n'
+        'Install the Inter Dock schema (glib-compile-schemas) first.')
+
+
+def get_pinned(settings):
+    return list(settings.get_strv('pinned-files'))
+
+
+def set_pinned(settings, uris):
+    settings.set_strv('pinned-files', uris)
+    Gio, GLib = _load_gi()
+    Gio.Settings.sync()
+    GLib.idle_add(lambda: False)
+
+
+def to_uri(GLib, path):
+    path = os.path.abspath(os.path.expanduser(path))
+    if not os.path.exists(path):
+        raise SystemExit(f'error: file not found: {path}')
+    return GLib.filename_to_uri(path, None)
+
+
+def pin_paths(paths):
+    Gio, GLib = _load_gi()
+    settings = get_settings()
+    pinned = get_pinned(settings)
+    changed = False
+    for path in paths:
+        uri = to_uri(GLib, path)
+        if uri in pinned:
+            print(f'Already pinned: {path}')
+            continue
+        pinned.append(uri)
+        print(f'Pinned: {path}')
+        changed = True
+    if changed:
+        set_pinned(settings, pinned)
+
+
+def unpin_paths(paths):
+    Gio, GLib = _load_gi()
+    settings = get_settings()
+    pinned = get_pinned(settings)
+    for path in paths:
+        uri = to_uri(GLib, path)
+        if uri in pinned:
+            pinned.remove(uri)
+            print(f'Unpinned: {path}')
+        else:
+            print(f'Not pinned: {path}')
+    set_pinned(settings, pinned)
+
+
+def list_pinned():
+    settings = get_settings()
+    for uri in get_pinned(settings):
+        print(uri)
+
+
+def choose_file():
+    Gio, GLib = _load_gi()
+    import gi
+    gi.require_version('Gtk', '4.0')
+    from gi.repository import Gtk
+
+    settings = get_settings()
+
+    def add_uri(uri):
+        pinned = get_pinned(settings)
+        if uri not in pinned:
+            pinned.append(uri)
+            set_pinned(settings, pinned)
+
+    class PinDialog(Gtk.Application):
+        def __init__(self):
+            super().__init__(application_id='me.hatcat.InterDock.PinDialog',
+                             flags=Gio.ApplicationFlags.NON_UNIQUE)
+
+        def do_activate(self):
+            dialog = Gtk.FileDialog(title='Pin File to Dock', modal=True)
+            dialog.open(None, None, self._on_done)
+
+        def _on_done(self, dialog, result):
+            try:
+                file = dialog.open_finish(result)
+            except GLib.Error:
+                self.quit()
+                return
+            if file and file.get_uri():
+                add_uri(file.get_uri())
+            self.quit()
+
+    PinDialog().run(None)
+
+
+def main(argv):
+    args = argv[1:]
+    if not args or args[0] in ('-h', '--help'):
+        print(__doc__.strip())
+        return 0
+
+    if args[0] == '--choose':
+        choose_file()
+        return 0
+    if args[0] == '--list':
+        list_pinned()
+        return 0
+    if args[0] == '--remove':
+        if len(args) < 2:
+            raise SystemExit('error: --remove needs a file')
+        unpin_paths(args[1:])
+        return 0
+    pin_paths(args)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv))
