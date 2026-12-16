@@ -42,7 +42,9 @@ if [ -f "$LOGO" ]; then
     # AppStream / GNOME Software distro logo cache (the About panel uses it).
     for f in /var/lib/swcatalog/icons/debian-trixie-main/*/debian-logo.png \
              /var/lib/swcatalog/icons/debian-trixie-main/*/reportbug-gtk_debian-swirl.png; do
-        [ -f "$f" ] && cp -f "$LOGO" "$f"
+        if [ -f "$f" ]; then
+            cp -f "$LOGO" "$f"
+        fi
     done
 fi
 

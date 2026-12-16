@@ -76,4 +76,16 @@ rm -f /usr/share/applications/org.gnome.Calendar.desktop \
 
 update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
 
+# The package purge rebuilds the AppStream icon cache, so replace the Debian
+# distro logo here again (the About panel uses this icon).
+LOGO=/usr/share/icons/hicolor/256x256/apps/interos-logo.png
+if [ -f "$LOGO" ]; then
+    for f in /var/lib/swcatalog/icons/debian-trixie-main/*/debian-logo.png \
+             /var/lib/swcatalog/icons/debian-trixie-main/*/reportbug-gtk_debian-swirl.png; do
+        if [ -f "$f" ]; then
+            cp -f "$LOGO" "$f"
+        fi
+    done
+fi
+
 echo "InterOS app list trimmed."
