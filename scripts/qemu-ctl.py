@@ -180,6 +180,15 @@ def main():
         key_down(q, code)
         q.event([{'type': 'key', 'data': {
             'down': False, 'key': {'type': 'qcode', 'data': mod}}}])
+    elif cmd == 'scroll':
+        # scroll N [up]  -> N wheel steps down (or up)
+        n = int(args[0]) if args else 1
+        button = 'wheel-up' if len(args) > 1 and args[1] == 'up' else 'wheel-down'
+        for _ in range(n):
+            q.event([{'type': 'btn', 'data': {'down': True, 'button': button}}])
+            time.sleep(0.03)
+            q.event([{'type': 'btn', 'data': {'down': False, 'button': button}}])
+            time.sleep(0.05)
     elif cmd == 'type':
         type_text(q, args[0])
     elif cmd == 'size':

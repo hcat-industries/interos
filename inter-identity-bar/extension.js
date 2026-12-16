@@ -12,8 +12,12 @@ import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
-const PRODUCT_NAME = 'InterOS Development Beta 1.0.0 Dolomite';
+const PRODUCT_NAME = 'InterOS 1.0.0 Dolomite Developer Preview';
 const MAX_APP_NAME_LENGTH = 24;
+const APP_NAME_OVERRIDES = {
+    'me.hatcat.InterOS.Welcome': 'InterOS Welcome',
+    'me.hatcat.InterOS.Welcome.desktop': 'InterOS Welcome',
+};
 
 function spawn(argv) {
     try {
@@ -140,7 +144,7 @@ export default class InterIdentityBarExtension extends Extension {
             style_class: 'inter-identity-menu-title',
         }));
         header.add_child(new St.Label({
-            text: 'Development Beta 1.0.0 Dolomite',
+            text: '1.0.0 Dolomite Developer Preview',
             style_class: 'inter-identity-menu-subtitle',
         }));
         header.add_child(new St.Label({
@@ -179,7 +183,8 @@ export default class InterIdentityBarExtension extends Extension {
         let text = 'InterOS';
         const app = this._tracker?.focus_app;
         if (app && !Main.overview.visible) {
-            text = app.get_name();
+            const id = app.get_id?.() ?? '';
+            text = APP_NAME_OVERRIDES[id] ?? app.get_name();
             if (text.length > MAX_APP_NAME_LENGTH)
                 text = `${text.slice(0, MAX_APP_NAME_LENGTH - 1)}…`;
         }

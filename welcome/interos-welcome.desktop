@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Name=InterOS Welcome
-Comment=Set up your InterOS account and connect GitHub
+Comment=First-run guide for InterOS
 Exec=/usr/bin/interos-welcome-autostart
 Icon=interos-logo
 Terminal=false

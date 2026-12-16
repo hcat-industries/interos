@@ -1,16 +1,17 @@
 Welcome to InterOS!
 ===================
 
-Thank you for trying InterOS Development Beta 1.0.0 "Dolomite".
+Thank you for trying InterOS 1.0.0 "Dolomite" Developer Preview.
 
-InterOS is a Debian-based operating system made by Inter Computing.
-It uses the GNOME desktop with two InterOS extensions:
+InterOS is an operating system made by Inter Computing. It is powered by
+Debian and uses the GNOME 48 desktop with two InterOS extensions:
 
-  - Inter Dock: a dock for your favorite apps, pinned files and workspaces.
+  - Inter Dock: a dock for your favorite apps and pinned files.
   - Inter Identity Bar: the top bar with the Inter menu, the active app
     name, the clock and the system status.
 
-Open the InterOS Welcome app from the app grid to create your account and
-connect your GitHub account.
+Open InterOS Welcome from the app grid for a short guide and to customize
+the OS. Open Install InterOS to create your account and install InterOS on
+your disk.
 
-Website: https://inter.hatcat.me
+You can find the InterOS website link in Settings and in Help.

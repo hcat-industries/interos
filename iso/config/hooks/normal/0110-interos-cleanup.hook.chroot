@@ -2,12 +2,17 @@
 # Remove non-InterOS wallpapers and Debian branding leftovers from the image.
 set -e
 
+LOGO=/usr/share/icons/hicolor/256x256/apps/interos-logo.png
+
 # Keep only the InterOS wallpapers (Red, Dolomite, Light).
 rm -rf /usr/share/backgrounds/gnome \
        /usr/share/backgrounds/debian \
        /usr/share/backgrounds/debian-* \
        /usr/share/gnome-background-properties/debian*.xml \
        /usr/share/gnome-background-properties/gnome*.xml
+# Settings lists every XML in gnome-background-properties; keep only InterOS.
+find /usr/share/gnome-background-properties -maxdepth 1 -name '*.xml' \
+     ! -name 'interos.xml' -delete 2>/dev/null || true
 
 # Debian logos in Settings / About panels.
 rm -f /usr/share/icons/hicolor/*/apps/debian-logo.png \
@@ -15,11 +20,24 @@ rm -f /usr/share/icons/hicolor/*/apps/debian-logo.png \
       /usr/share/icons/hicolor/scalable/apps/debian-logo.svg \
       /usr/share/pixmaps/debian-logo.png \
       /usr/share/pixmaps/debian-installer.png
-if [ -f /usr/share/pixmaps/interos-logo.png ]; then
+if [ -f "$LOGO" ]; then
     for s in 16 24 32 48 64 128 256 512; do
         d="/usr/share/icons/hicolor/${s}x${s}/apps"
-        [ -d "$d" ] && cp -f "/usr/share/icons/hicolor/${s}x${s}/apps/interos-logo.png" \
+        [ -d "$d" ] && cp -f "$d/interos-logo.png" \
             "$d/distributor-logo.png" 2>/dev/null || true
+    done
+    # desktop-base Debian logos (used by the About panel).
+    if [ -d /usr/share/desktop-base/debian-logos ]; then
+        rm -f /usr/share/desktop-base/debian-logos/*.svg
+        for f in /usr/share/desktop-base/debian-logos/*.png; do
+            [ -f "$f" ] && cp -f "$LOGO" "$f"
+        done
+    fi
+    # Plymouth Debian logos.
+    for f in /usr/share/plymouth/debian-logo.png \
+             /usr/share/plymouth/themes/joy/debian_logo.png \
+             /usr/share/plymouth/themes/joy/debian_logo16.png; do
+        [ -f "$f" ] && cp -f "$LOGO" "$f"
     done
 fi
 
