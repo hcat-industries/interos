@@ -35,7 +35,7 @@ InterOS is a Debian-based operating system with the GNOME 48 desktop.
 ## ISO
 
 - File: `interos-dolomite-1.0.0-beta1-amd64.iso` (about 1.8 GB)
-- SHA-256: `SHA_PLACEHOLDER`
+- SHA-256: `7ecc4fd5788feeec9506781789030a8012ac6e145cd79737cce6b5002a9c1a4a`
 - Checksum file in the repository: `dist/SHA256SUMS`
 
 Boot it in a VM (4 GB RAM or more, UEFI or BIOS) or write it to a USB drive.
