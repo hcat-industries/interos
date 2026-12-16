@@ -1,6 +1,7 @@
 [org/gnome/shell]
 enabled-extensions=['inter-dock@intercomputing.org', 'inter-identity-bar@intercomputing.org']
 disable-user-extensions=false
+welcome-dialog-last-shown-version='48'
 
 [org/gnome/shell/extensions/inter-dock]
 dock-position='BOTTOM'
@@ -20,6 +21,7 @@ show-running=true
 show-trash=false
 show-mounts=false
 show-workspace-icon=true
+disable-overview-on-startup=true
 
 [org/gnome/desktop/interface]
 color-scheme='prefer-light'

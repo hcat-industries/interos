@@ -17,6 +17,7 @@ rm -rf "$EXT"
 mkdir -p "$EXT"
 cp inter-dock/*.js inter-dock/metadata.json inter-dock/stylesheet.css \
    inter-dock/Settings.ui inter-dock/COPYING "$EXT/"
+cp -r inter-dock/dependencies "$EXT/"
 mkdir -p "$DEST/usr/share/glib-2.0/schemas"
 cp inter-dock/schemas/org.gnome.shell.extensions.inter-dock.gschema.xml \
    "$DEST/usr/share/glib-2.0/schemas/"

@@ -49,7 +49,13 @@ cd iso && ./build.sh               # lb config + lb build (about 30–60 min)
 
 On WSL, `scripts/wsl-build-iso.sh` does the same inside a Debian 13 chroot.
 
-Output: `live-image-amd64.hybrid.iso` (InterOS 1.0 Dolomite).
+Output: `interos-dolomite-amd64.hybrid.iso` (InterOS 1.0 Dolomite).
+
+To boot the ISO in a QEMU/KVM virtual machine with a 1920×1080 display:
+
+```bash
+bash scripts/qemu-run.sh /path/to/interos-dolomite-amd64.hybrid.iso
+```
 
 ## Install the components on Debian 13 / GNOME 48
 

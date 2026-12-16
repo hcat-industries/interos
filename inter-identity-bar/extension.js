@@ -26,7 +26,8 @@ function spawn(argv) {
 
 export default class InterIdentityBarExtension extends Extension {
     enable() {
-        this._theme = St.ThemeContext.get_for_stage(global.stage);
+        this._themeContext = St.ThemeContext.get_for_stage(global.stage);
+        this._theme = this._themeContext.get_theme();
         this._stylesheet = Gio.File.new_for_path(
             GLib.build_filenamev([this.dir.get_path(), 'stylesheet.css']));
         try {
@@ -108,6 +109,7 @@ export default class InterIdentityBarExtension extends Extension {
             }
         }
         this._theme = null;
+        this._themeContext = null;
         this._stylesheet = null;
     }
 
