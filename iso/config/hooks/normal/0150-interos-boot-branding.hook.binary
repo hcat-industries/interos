@@ -1,0 +1,18 @@
+#!/bin/bash
+# Brand the live ISO boot metadata and menu entries with InterOS.
+set -e
+
+# ISO identification (used by live-boot and the GRUB search command).
+if [ -d .disk ]; then
+  echo "InterOS 1.0.0 Dolomite Developer Preview - Live amd64 $(date -u +%Y%m%d-%H:%M)" > .disk/info
+fi
+
+# The generated GRUB entries use a generic label; use the InterOS name.
+if [ -f boot/grub/grub.cfg ]; then
+  sed -i 's/menuentry "Live system (/menuentry "InterOS Live (/g' boot/grub/grub.cfg
+fi
+
+# Same for the syslinux menu entries (in case a template is not overridden).
+if [ -f isolinux/live.cfg ]; then
+  sed -i 's/menu label ^Live system/menu label ^InterOS Live/g; s/menu label Live system/menu label InterOS Live/g' isolinux/live.cfg
+fi

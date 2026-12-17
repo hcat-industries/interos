@@ -7,6 +7,13 @@ Made by **Inter Computing** — <https://inter.hatcat.me>
 
 ![InterOS Dolomite wallpaper](branding/wallpapers/interos-dolomite.jpg)
 
+## Download the ISO
+
+- File: `interos-dolomite-1.0.0-beta1-amd64.iso` (about 1.7 GB)
+- SHA-256: `999d3d835cd4a364b32ee64afe84542f222072854394c2c670ba47994a10360f`
+- Checksum file: `dist/SHA256SUMS`
+- GitHub release: <https://github.com/hcat-industries/interos/releases/tag/v1.0.0-dp1-dolomite>
+
 ## What is in this repository
 
 | Path | What it is |

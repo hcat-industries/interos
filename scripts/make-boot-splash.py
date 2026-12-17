@@ -4,6 +4,7 @@
 Output:
   iso/config/bootloaders/isolinux/splash.png
   iso/config/bootloaders/grub-pc/splash.png
+  iso/config/bootloaders/grub-pc/live-theme/select_*.png
 """
 import os
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
@@ -15,6 +16,8 @@ OUTS = [
     os.path.join(ROOT, 'iso', 'config', 'bootloaders', 'isolinux', 'splash.png'),
     os.path.join(ROOT, 'iso', 'config', 'bootloaders', 'grub-pc', 'splash.png'),
 ]
+THEME_DIR = os.path.join(ROOT, 'iso', 'config', 'bootloaders', 'grub-pc', 'live-theme')
+SELECT_COLOR = (200, 36, 46, 255)
 
 W, H = 640, 480
 FONT_BOLD = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
@@ -77,6 +80,24 @@ def main():
     for out in OUTS:
         os.makedirs(os.path.dirname(out), exist_ok=True)
         img.save(out, 'PNG', optimize=True)
+        print('wrote', out)
+
+    make_select_slices()
+
+
+def make_select_slices():
+    """Make the 9-slice red highlight used by the GRUB boot menu."""
+    os.makedirs(THEME_DIR, exist_ok=True)
+    # One rounded rectangle, split into 8x8 tiles for GRUB's 9-slice.
+    full = Image.new('RGBA', (24, 24), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(full)
+    draw.rounded_rectangle((0, 0, 23, 23), radius=5, fill=SELECT_COLOR)
+    names = ['nw', 'n', 'ne', 'w', 'c', 'e', 'sw', 's', 'se']
+    for i, name in enumerate(names):
+        row, col = divmod(i, 3)
+        tile = full.crop((col * 8, row * 8, col * 8 + 8, row * 8 + 8))
+        out = os.path.join(THEME_DIR, f'select_{name}.png')
+        tile.save(out, 'PNG', optimize=True)
         print('wrote', out)
 
 

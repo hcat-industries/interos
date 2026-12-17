@@ -1,7 +1,7 @@
 # InterOS 1.0.0 Dolomite Developer Preview
 
 Release tag: `v1.0.0-dp1-dolomite`
-Date: 16 December 2026
+Date: 17 December 2026
 Made by **Inter Computing** — <https://inter.hatcat.me>
 
 InterOS is a Debian-based operating system with the GNOME 48 desktop.
@@ -28,6 +28,9 @@ InterOS is a Debian-based operating system with the GNOME 48 desktop.
   Weather, Maps, Contacts and other extra GNOME apps are removed.
 - Live user "InterOS Live User", device name `interos`, OS name
   "InterOS 1.0.0 Dolomite Developer Preview".
+- **InterOS boot menu**: red InterOS splash and menu for BIOS and UEFI boot.
+- **First-boot Welcome fix**: InterOS Welcome starts on the Welcome page with
+  the bottom dock on first boot, also after a disk install.
 
 ## Current limits
 
@@ -37,7 +40,7 @@ InterOS is a Debian-based operating system with the GNOME 48 desktop.
 ## ISO
 
 - File: `interos-dolomite-1.0.0-beta1-amd64.iso` (about 1.7 GB)
-- SHA-256: `a20c825cb56506da26142b96dcfd0ee3855a5143ee905295c44b31b2d9159b5d`
+- SHA-256: `999d3d835cd4a364b32ee64afe84542f222072854394c2c670ba47994a10360f`
 - Checksum file in the repository: `dist/SHA256SUMS`
 
 Boot it in a VM (4 GB RAM or more, UEFI or BIOS) or write it to a USB drive.
